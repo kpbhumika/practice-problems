@@ -1,0 +1,137 @@
+# LeetCode Practice Repo
+
+## Core Principles
+* This repo is for practicing LeetCode questions with easy running/debugging
+* Development is done in devcontainers
+* **Learning-focused**: Provide hints and teach concepts instead of jumping to solutions
+* Ask before adding MD files (unless part of established system)
+
+## Study Plan System
+* **STUDY_PLAN.md**: Guide with tips/strategies (static)
+* **PROBLEMS.md**: Full problem list with collapsed details (no spoilers)
+* **TRACKER.md**: Manual progress tracking (user edits checkboxes)
+* **Avoid duplication**: Use hyperlinks between files
+
+## Problem Preparation Workflow
+
+When user asks **"Prepare [Problem Name]"**, **"Prepare problem #X"**, or **"prepare the next question"**:
+
+### Step 1: Identify the Problem
+- If "next question": Check TRACKER.md for the first uncompleted problem (no [X])
+- If specific number/name given: Use that problem
+- Look up full details from PROBLEMS.md
+
+### Step 2: Create Problem Folder
+- **Folder name**: Convert problem name to snake_case (e.g., "Remove Element" → `remove_element`)
+- **No numbers in folder name** (Python package naming rules - no leading digits)
+- **Path**: `/workspace/python/coding_practice_best_practices/practice_problems/{problem_name_snake_case}/`
+- **Reference templates**: Use `sample_problem/` or `two_sum/` as reference (both have correct structure)
+
+### Step 3: Create Required Files (Use two_sum/ or sample_problem/ as reference)
+
+#### `__init__.py`
+```python
+"""[Problem Name] - LeetCode Problem #[Number]"""
+```
+
+#### `solution.py`
+- Import typing hints (List, Optional, etc.)
+- Class name: PascalCase version of problem name (e.g., `RemoveElement`)
+- Method name: `solution` (standardized)
+- Include comprehensive docstring with:
+  - Problem description
+  - Args and Returns with types
+  - Any special notes about in-place operations, constraints, etc.
+- Implementation: `pass` (stub for user to implement)
+
+#### `test.py`
+- Import from `.solution`
+- Class name: `Test{ClassName}` (e.g., `TestRemoveElement`)
+- Use pytest style with `setup_method` to initialize problem instance
+- Create 5-8 test cases covering:
+  - Basic examples from LeetCode
+  - Edge cases (empty, single element, all same, none match)
+  - Boundary conditions
+- Descriptive test names: `test_case_1`, `test_case_2`, etc.
+- Include docstrings explaining each test case
+
+#### `problem.md` (NO SPOILERS - Learning Mode) 📖
+- Title: `# [Problem Name]`
+- Metadata: Difficulty, LeetCode link, Tags (in collapsible section)
+- **Problem Description**: Full description from LeetCode
+- **Examples**: 2-3 examples with input/output/explanation
+- **Constraints**: List all constraints
+- **Follow-up**: Any follow-up questions from LeetCode
+- **Hints**: 3-4 progressive hints in collapsible sections (💡 emoji)
+  - Guide thinking WITHOUT revealing approach names or solutions
+  - Example: "Think about what data structure gives O(1) lookups"
+  - NOT: "Use a hash map" or "Two pointers approach"
+- **Next Steps**: Link to guide.md and testing instructions
+- **IMPORTANT**: NO approaches, NO solutions, NO pattern names in problem.md!
+
+#### `guide.md` (FULL SOLUTIONS - Solution Mode) 💡
+- Title: `# [Problem Name] - Solution Guide`
+- **Approaches**: 2-3 solution approaches with full details
+  - Format: "Approach 1: [Technique Name] ⭐ Optimal" or "Approach 2: Brute Force"
+  - Include complexity in title: "(O(n) time, O(1) space)"
+  - For each approach:
+    - Intuition: Why this works
+    - Algorithm: Step-by-step breakdown
+    - Implementation: Full working code
+    - Complexity Analysis: Time and space with explanation
+    - Visual Example: Walkthrough with sample data
+    - Pros/Cons: When to use this approach
+- **Common Mistakes**: What to avoid with ❌/✅ examples
+- **Pattern Recognition**: What pattern/technique this teaches
+- **Similar Problems**: Links to related LeetCode problems
+- **Edge Cases**: Important test scenarios
+- **Testing instructions**: How to run tests (pytest command)
+- **Related Topics**: Concepts and learning resources
+
+**CRITICAL**: Always create BOTH files. Keep problem.md spoiler-free for learning!
+
+### Step 4: Update Configuration Files
+
+#### `.vscode/launch.json`
+1. Update "Run: Current Problem" configuration:
+   - Change `name` to: `"Run: Current Problem ({new_problem_folder_name})"`
+   - Change `args` to: `["{new_problem_folder_name}"]`
+2. Add new problem to inputs section:
+   - Add `"{new_problem_folder_name}"` to top of `options` array
+   - Update `default` to `"{new_problem_folder_name}"`
+
+### Step 5: Verify Setup
+- Run pytest on the new problem to ensure tests fail properly (not error, but fail)
+- Check for any linter errors in solution.py and test.py
+- Confirm folder name is valid Python identifier (no leading numbers)
+- **Verify file structure**:
+  - ✅ Has both problem.md AND guide.md
+  - ✅ problem.md has NO solution code or approach names
+  - ✅ guide.md has full solutions and implementations
+  - ✅ Follows pattern from two_sum/ or sample_problem/
+
+### Step 6: Update Problem Mapping (Future Enhancement)
+- Consider maintaining PROBLEM_MAP.json linking problem numbers to folder names
+- Format: `{"1": "two_sum", "2": "remove_duplicates_from_sorted_array", ...}`
+- Auto-update when preparing problems
+
+### Naming Conventions Summary
+- **Folder**: `snake_case` (e.g., `remove_element`)
+- **Class**: `PascalCase` (e.g., `RemoveElement`)
+- **Method**: `solution` (standardized)
+- **Test Class**: `Test{ClassName}` (e.g., `TestRemoveElement`)
+- **NO NUMBERS** in folder names (Python can't import packages starting with digits)
+
+## Testing & Progress
+* Run tests: `pytest <path>/test.py -v`
+* Track progress: User marks `[X]` in TRACKER.md
+
+## Teaching Approach
+* For new problems: Give hints about patterns, ask guiding questions
+* Help identify which data structure or algorithm applies
+* Explain time/space complexity
+* Only show full solutions if explicitly requested or user is truly stuck
+* **File Separation Philosophy**:
+  - `problem.md` = Try it yourself (hints only, no spoilers)
+  - `guide.md` = Full solutions (only when ready to learn approaches)
+  - This separation is INTENTIONAL for learning effectiveness

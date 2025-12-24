@@ -1,0 +1,7 @@
+[flake8]
+# Disable all checks - no linting warnings
+ignore = E,W,F,C,N
+max-line-length = 999
+
+
+

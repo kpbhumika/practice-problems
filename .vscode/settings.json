@@ -1,0 +1,47 @@
+{
+  "python.defaultInterpreterPath": "/usr/local/bin/python",
+  "python.terminal.activateEnvironment": false,
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    },
+    "editor.formatOnSave": true
+  },
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": [
+    "-v",
+    "--tb=short"
+  ],
+  "python.linting.enabled": false,
+  "python.linting.flake8Enabled": false,
+  "python.linting.pylintEnabled": false,
+  "python.linting.mypyEnabled": false,
+  "python.linting.banditEnabled": false,
+  "python.linting.prospectorEnabled": false,
+  "python.linting.pydocstyleEnabled": false,
+  "python.linting.pylintCategorySeverity.convention": "Hint",
+  "python.linting.pylintCategorySeverity.refactor": "Hint",
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportLineTooLong": "none"
+  },
+  "python.languageServer": "None",
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/.pytest_cache": true,
+    "**/.git": false
+  },
+  "files.watcherExclude": {
+    "**/__pycache__/**": true,
+    "**/.pytest_cache/**": true
+  },
+  "editor.rulers": [88],
+  "editor.wordWrap": "on",
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "files.autoSave": "onFocusChange"
+}
+
+
+

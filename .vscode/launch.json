@@ -1,0 +1,122 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run: Current Problem (binary_search)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems/run.py",
+      "args": ["binary_search"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "Run: Problem (select from list)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems/run.py",
+      "args": ["${input:problemName}"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "List All Problems",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems/run.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "Debug Current Python File",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": false,
+      "stopOnEntry": false,
+      "showReturnValue": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "Debug: Solution File (with tests)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "-v",
+        "--tb=short",
+        "${fileDirname}/test.py"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems",
+      "justMyCode": false,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "Run All Tests (pytest)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "-v",
+        "--tb=short",
+        "${workspaceFolder}/python/coding_practice_best_practices/test/"
+      ],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": true,
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    },
+    {
+      "name": "Pytest: Run All Problem Tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems",
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "problemName",
+      "type": "pickString",
+      "description": "Select problem to run:",
+      "options": [
+        "binary_search",
+        "merge_two_sorted_lists",
+        "valid_parentheses",
+        "best_time_to_buy_and_sell_stock",
+        "merge_sorted_array",
+        "remove_element",
+        "remove_duplicates_from_sorted_array",
+        "sample_problem",
+        "two_sum",
+        "palindrome_number"
+      ],
+      "default": "binary_search"
+    }
+  ]
+}
+

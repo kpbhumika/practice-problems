@@ -1,0 +1,50 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Debug Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Run: Two Sum",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems/run.py",
+            "args": ["two_sum"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems"
+        },
+        {
+            "name": "Run: Sample Problem",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems/run.py",
+            "args": ["sample_problem"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems"
+        },
+        {
+            "name": "List All Problems",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems/run.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems"
+        },
+        {
+            "name": "Pytest: Run All Tests",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}/python/coding_practice_best_practices/practice_problems"
+        }
+    ]
+}

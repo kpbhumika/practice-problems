@@ -1,0 +1,81 @@
+{
+  "name": "LeetCode Practice Environment",
+
+  // Use docker-compose instead of Dockerfile
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "devbox",
+  "workspaceFolder": "/workspace",
+
+  // VS Code customizations
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+        "ms-python.flake8",
+        "ms-python.isort",
+        "ms-python.debugpy",
+        "usernamehw.errorlens",
+        "github.vscode-github-actions"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.linting.enabled": true,
+        "python.linting.flake8Enabled": true,
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.black-formatter",
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+          }
+        },
+        "python.analysis.typeCheckingMode": "basic",
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false,
+        "python.testing.pytestArgs": [
+          "-v",
+          "--tb=short"
+        ],
+        "files.exclude": {
+          "**/__pycache__": true,
+          "**/*.pyc": true,
+          "**/.pytest_cache": true
+        },
+        "editor.rulers": [88],
+        "terminal.integrated.defaultProfile.linux": "bash",
+
+        // Disable code completion
+        "editor.quickSuggestions": {
+          "other": false,
+          "comments": false,
+          "strings": false
+        },
+        "editor.suggestOnTriggerCharacters": false,
+        "editor.acceptSuggestionOnEnter": "off",
+        "editor.wordBasedSuggestions": "off",
+        "editor.parameterHints.enabled": false,
+        "editor.suggest.showWords": false,
+        "editor.tabCompletion": "off",
+
+        // Disable Cursor AI features
+        "cursor.autocomplete.enabled": false,
+        "github.copilot.enable": {
+          "*": false,
+          "plaintext": false,
+          "markdown": false,
+          "scminput": false
+        },
+
+        // Disable Pylance/Python autocompletion
+        "python.analysis.autoImportCompletions": false,
+        "python.analysis.completeFunctionParens": false
+      }
+    }
+  },
+
+  "remoteUser": "developer",
+  "postCreateCommand": "echo 'LeetCode Practice Environment Ready! 🚀'"
+}
+
+
